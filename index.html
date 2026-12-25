@@ -26,7 +26,7 @@
     else
         document.dir = "ltr";
 
-    // redirect to http request
+    // Redirect to HTTP on PS4 for local payload loader compatibility
     var goToHttps = localStorage.getItem("dontHTTPS") != "1";
     var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
     var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
@@ -34,13 +34,23 @@
     if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
         if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
             window.abortLoading = true;
-            window.location.href = "http://scorpion511.github.io/PS4-NEX4ALL";
+            window.location.href = "http://github.io";
         } else {
             localStorage.setItem("dontHTTPS", "1");
         }
     }
   </script>
-   <style>
+  <style>
+    /* Subtle breathing glow animation for logo and title */
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 16px rgba(0, 247, 255, 0.65), 0 0 30px rgba(0, 247, 255, 0.35), inset 0 0 10px rgba(0, 247, 255, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(0, 255, 65, 0.8), 0 0 42px rgba(0, 247, 255, 0.55), inset 0 0 14px rgba(0, 255, 65, 0.45);
+      }
+    }
+
     /* Prevent Exploit/Payloads panels from overlapping upward over the HEN box */
     #exploit-main-screen {
       margin-top: 20px !important;
@@ -48,21 +58,34 @@
       clear: both !important;
     }
 
-    /* Compact PlayStation Button */
+    /* Compact PlayStation Start Button */
     #ps-logo-container {
       padding: 12px !important;
+      transition: transform 0.25s ease;
+    }
+
+    #ps-logo-container:hover {
+      transform: scale(1.04);
     }
 
     #ps-logo {
-      width: 72px !important;
-      height: 72px !important;
+      width: 74px !important;
+      height: 74px !important;
       fill: #00ff41 !important;
-      filter: drop-shadow(0 0 12px rgba(0, 255, 65, 0.7));
+      filter: drop-shadow(0 0 14px rgba(0, 255, 65, 0.85));
+      transition: filter 0.25s ease;
+    }
+
+    #ps-logo-container:hover #ps-logo {
+      filter: drop-shadow(0 0 22px rgba(0, 247, 255, 0.95));
     }
 
     #click-to-start-text {
       margin-top: 6px !important;
-      font-size: 0.95rem !important;
+      font-size: 0.98rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.6px;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
     }
 
     .compatibilityMessage p {
@@ -70,45 +93,49 @@
       font-size: 0.9rem !important;
     }
 
-    /* Translucent Hacker Cards & Panels */
+    /* Translucent Hacker Glass Cards & Popups */
     #choosejb-initial, #exploit-status-panel, #payloadsSection,
     #about-popup, #settings-popup, #theme-popup, #choose-fanThreshold {
-      background: rgba(4, 14, 16, 0.88) !important;
-      border: 1px solid rgba(0, 247, 255, 0.45) !important;
-      box-shadow: 0 0 20px rgba(0, 247, 255, 0.15) !important;
-      backdrop-filter: blur(4px);
+      background: rgba(4, 14, 18, 0.90) !important;
+      border: 1px solid rgba(0, 247, 255, 0.5) !important;
+      box-shadow: 0 0 24px rgba(0, 247, 255, 0.18), inset 0 0 12px rgba(0, 247, 255, 0.08) !important;
+      backdrop-filter: blur(6px);
     }
 
     /* Compact HEN Selector Card */
     #choosejb-initial {
-      padding: 10px 18px !important;
-      margin-top: 6px !important;
+      padding: 12px 20px !important;
+      margin-top: 8px !important;
     }
 
     #choosejb-initial h3 {
       margin-bottom: 8px !important;
       font-size: 0.95rem !important;
+      color: #00f7ff !important;
+      letter-spacing: 0.5px;
     }
 
     /* Action Buttons: Matrix Green with Cyan Border & Red Hover */
-    #exploitRun, .secondHostBtn, #close-about, #close-settings, #close-theme {
+    #exploitRun, .secondHostBtn, #close-about, #close-settings, #close-theme, #close-fanChoose {
       background-color: #004d26 !important;
       border: 1px solid #00f7ff !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(0, 247, 255, 0.25);
+      box-shadow: 0 0 12px rgba(0, 247, 255, 0.3);
+      transition: all 0.2s ease-in-out !important;
     }
 
-    #exploitRun:hover, .secondHostBtn:hover, #close-about:hover, #close-settings:hover, #close-theme:hover {
+    #exploitRun:hover, .secondHostBtn:hover, #close-about:hover, #close-settings:hover, #close-theme:hover, #close-fanChoose:hover {
       background-color: #ff1a1a !important;
       border-color: #ff1a1a !important;
-      box-shadow: 0 0 16px rgba(255, 26, 26, 0.7);
+      box-shadow: 0 0 18px rgba(255, 26, 26, 0.75);
+      transform: translateY(-1px);
     }
 
-    /* Scorpion Logo Circle, Didi & Miro Banner, Cyan Title Bar & Designer Badge */
+    /* Scorpion Logo Circle, Cyan Title Bar & Designer Badge */
     .scorpion-header {
       text-align: center;
-      margin-top: 8px;
-      margin-bottom: 10px;
+      margin-top: 10px;
+      margin-bottom: 12px;
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -116,52 +143,35 @@
     }
 
     .scorpion-logo-circle {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 8px auto;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 10px auto;
       border-radius: 50%;
       border: 2.5px solid #00f7ff;
-      box-shadow: 0 0 14px #00f7ff, 0 0 26px rgba(0, 247, 255, 0.75), inset 0 0 10px rgba(0, 247, 255, 0.5);
+      animation: neonPulse 3.5s infinite ease-in-out;
       object-fit: cover;
       background-color: #020a10;
     }
 
-    .didi-miro-banner {
-      display: inline-block;
-      background: rgba(2, 16, 22, 0.9);
-      border: 1px solid #ff1a1a;
-      color: #ffffff;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      letter-spacing: 1.2px;
-      margin-bottom: 8px;
-      box-shadow: 0 0 10px rgba(255, 26, 26, 0.45);
-    }
-
-    .didi-miro-banner span {
-      color: #ff1a1a;
-      font-weight: bold;
-    }
-
     /* Glowing Cyan Title Box */
     .scorpion-main-title {
-      font-size: clamp(1.05rem, 2.4vw, 1.75rem);
+      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
       font-weight: 800;
       color: #ffffff;
-      background: rgba(2, 22, 30, 0.88);
+      background: rgba(2, 22, 30, 0.92);
       border: 2px solid #00f7ff;
       border-radius: 10px;
-      padding: 6px 20px;
-      letter-spacing: 1.8px;
-      text-shadow: 0 0 10px #00f7ff, 0 0 20px rgba(0, 247, 255, 0.6);
-      box-shadow: 0 0 16px rgba(0, 247, 255, 0.5), inset 0 0 10px rgba(0, 247, 255, 0.25);
+      padding: 7px 22px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00f7ff, 0 0 22px rgba(0, 247, 255, 0.65);
+      animation: neonPulse 4s infinite ease-in-out;
       margin: 0;
     }
 
+    /* Designer Badge */
     .ahmed-credit {
-      margin-top: 6px;
-      font-size: 0.82rem;
+      margin-top: 8px;
+      font-size: 0.84rem;
       color: #a3e6b5;
       letter-spacing: 1.2px;
     }
@@ -169,14 +179,38 @@
     .ahmed-credit span {
       color: #00f7ff;
       font-weight: bold;
-      border: 1px solid rgba(0, 247, 255, 0.6);
-      background: rgba(0, 247, 255, 0.1);
-      padding: 1px 8px;
-      border-radius: 4px;
-      text-shadow: 0 0 8px rgba(0, 247, 255, 0.6);
+      border: 1px solid rgba(0, 247, 255, 0.65);
+      background: rgba(0, 247, 255, 0.12);
+      padding: 2px 10px;
+      border-radius: 5px;
+      text-shadow: 0 0 8px rgba(0, 247, 255, 0.65);
+    }
+
+    /* WhatsApp Contact Pill */
+    .whatsapp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 3px 13px;
+      border-radius: 999px;
+      background: rgba(0, 77, 38, 0.85);
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .whatsapp-badge:hover {
+      background: rgba(0, 115, 56, 0.95);
+      box-shadow: 0 0 16px rgba(0, 255, 65, 0.75);
+      transform: translateY(-1px);
     }
   </style>
-
 </head>
 
 
@@ -227,14 +261,17 @@
                 </button>
                        </header>
 
-            <div class="scorpion-header">
-              <img src="./includes/assets/icons/logo_scorp.png" alt="Scorpion Logo" class="scorpion-logo-circle">
-              <div class="didi-miro-banner">
-                ★ WELCOME TO MY BELOVED CHILDREN: <span>DIDI &amp; MIRO</span> ★
-              </div>
-              <h1 class="scorpion-main-title">WELCOME TO SCORPION HACK ALL IN 1</h1>
-              <div class="ahmed-credit">Designed by <span>Ahmed Essam</span></div>
-            </div>
+           <div class="scorpion-header">
+  <img src="./includes/assets/icons/logo_scorp.png" alt="Scorpion Logo" class="scorpion-logo-circle">
+  <h1 class="scorpion-main-title">WELCOME TO SCORPION HACK ALL IN 1</h1>
+  <div class="ahmed-credit">Designed by <span>Ahmed Essam</span></div>
+  <a href="https://wa.me/201093424331" target="_blank" rel="noopener noreferrer" class="whatsapp-badge">
+    <svg xmlns="http://w3.org" width="15" height="15" viewBox="0 0 24 24" fill="#00ff41">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.333.996.845.845l3.032-.892A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+    </svg>
+    <span>+20 109 342 4331</span>
+  </a>
+</div>
 
             <!-- PS Button -->
             <button id="pslogo">
@@ -573,7 +610,7 @@
             <div class="space-y-2 text-white/80 mt-2">
                 <p>Version: 2.0 — SCORPION EDITION</p>
                 <p>All-in-One Exploit Host to Jailbreak Your PS4</p>
-                <p>Dedicated to Didi &amp; Miro</p>
+
             </div>
             <div id="PS4FWOK" class="mt-4">
                 <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
@@ -595,10 +632,14 @@
             <small id="payloaderFirmwareSemiSupported">
                 <i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
             </small>
-            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Designed &amp; Developed By</h3>
-            <div class="flex flex-col items-center text-center text-base font-bold mb-4" style="color: #00ff41;">
-                <p>★ AHMED ESSAM ★</p>
-            </div>
+           <div class="mt-4 p-3 rounded-lg border border-[#00ff41]/40 bg-black/40 text-center">
+    <p class="text-xs uppercase tracking-widest text-white/60">VIP Client Edition • Powered By</p>
+    <p class="text-lg font-extrabold tracking-wide mt-1" style="color: #00ff41; text-shadow: 0 0 10px rgba(0,255,65,0.6);">
+        ★ SCORPION GAMING • AHMED ESSAM ★
+    </p>
+    <p class="text-xs text-white/70 mt-1">Fast • Offline Ready • High Stability</p>
+</div>
+
 
                         <button onclick="aboutPopup()"
                 class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
