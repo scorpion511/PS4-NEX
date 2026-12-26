@@ -1,21 +1,34 @@
-#master-jb-btn,
-.master-jb-btn {
-    width: 115px;
-    height: 115px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 25%, #0a3d4d 0%, #031017 70%, #01060a 100%) !important;
+/* === SCORPION MASTER JAILBREAK REACTOR BUTTON === */
+#ps-logo-container {
+    background: radial-gradient(circle at 35% 25%, #0b4657 0%, #03121a 68%, #01070b 100%) !important;
     border: 3px solid #00f7ff !important;
     outline: 2px solid #ff1e42;
-    outline-offset: 4px;
-    box-shadow: 0 0 20px rgba(0, 247, 255, 0.8), inset 0 0 15px rgba(0, 247, 255, 0.45) !important;
-    cursor: pointer;
+    outline-offset: 5px;
+    box-shadow:
+        0 0 22px rgba(0, 247, 255, 0.85),
+        0 0 42px rgba(255, 30, 66, 0.45),
+        inset 0 0 18px rgba(0, 247, 255, 0.45) !important;
+    -webkit-transition: -webkit-transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#pslogo:hover #ps-logo-container,
+#pslogo:focus #ps-logo-container {
+    -webkit-transform: scale(1.06);
+    transform: scale(1.06);
+    border-color: #ff1e42 !important;
+    outline-color: #00f7ff;
+    box-shadow:
+        0 0 28px rgba(255, 30, 66, 0.95),
+        0 0 52px rgba(0, 247, 255, 0.8),
+        inset 0 0 22px rgba(255, 30, 66, 0.6) !important;
 }
 
 #ps-logo,
 #ps-logo path {
     fill: #ffffff !important;
-    -webkit-filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+    -webkit-filter: drop-shadow(0 0 6px rgba(0, 247, 255, 0.9));
+    filter: drop-shadow(0 0 6px rgba(0, 247, 255, 0.9));
 }
 
 
