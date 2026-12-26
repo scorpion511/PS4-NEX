@@ -1,6 +1,23 @@
-#ps-logo {
-    fill: #3b82f6 !important;
+#master-jb-btn,
+.master-jb-btn {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #0a3d4d 0%, #031017 70%, #01060a 100%) !important;
+    border: 3px solid #00f7ff !important;
+    outline: 2px solid #ff1e42;
+    outline-offset: 4px;
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.8), inset 0 0 15px rgba(0, 247, 255, 0.45) !important;
+    cursor: pointer;
 }
+
+#ps-logo,
+#ps-logo path {
+    fill: #ffffff !important;
+    -webkit-filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
 
 
 #initial-screen.compact{
