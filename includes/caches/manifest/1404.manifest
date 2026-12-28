@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v6
-# Generated on 2026-12-17
+# v7
+# Generated on 2026-12-28
 
 CACHE:
 ../../../
@@ -79,6 +79,10 @@ CACHE:
 ../../../src/slopkit-blackpool/js/mem.js
 ../../../src/slopkit-blackpool/js/ps4_offsets.js
 ../../../src/slopkit-blackpool/js/rpc_worker.js
+
+../../../includes/js/languages/sk.js
+../../../includes/payloads/HEN/goldhen_v2.4b19.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
 
 NETWORK:
 *

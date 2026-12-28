@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v5
-# Generated on 2026-11-21
+# v6
+# Generated on 2026-12-28
 
 CACHE:
 ../../../
@@ -53,6 +53,9 @@ CACHE:
 ../../../src/bpf-double-free/userland.js
 ../../../src/bpf-double-free/webkitExploit_haveABadTime.js
 ../../../src/bpf-double-free/webkitExploit_stackUnitializedRead.js
+
+../../../includes/js/languages/pl.js
+../../../includes/js/languages/sk.js
 
 NETWORK:
 *

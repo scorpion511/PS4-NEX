@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v5
-# Generated on 2026-12-16
+# v6
+# Generated on 2026-12-28
 
 CACHE:
 ../../../
@@ -118,6 +118,10 @@ CACHE:
 ../../../src/cssfontface/ps4/userland.js
 ../../../src/kpatches/700.bin
 ../../../src/kpatches/750.bin
+
+../../../includes/js/languages/pl.js
+../../../includes/js/languages/sk.js
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
 
 NETWORK:
 *
