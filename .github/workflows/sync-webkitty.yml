@@ -20,7 +20,7 @@ jobs:
 
       - name: Pull core exploits, safe JS, and all payloads
         run: |
-          git checkout upstream/main -- src/ includes/js/ includes/payloads/
+          git checkout upstream/main -- src/ includes/js/ includes/payloads/ includes/caches/*.html
           git checkout HEAD -- includes/js/payloadsList.js includes/js/language.js includes/js/languages/
           git checkout HEAD -- includes/payloads/Bins/ps4debug-ng_v1.3.4.bin includes/payloads/HEN/goldhen_v2.4b18.9.bin 2>/dev/null || true
 
@@ -35,24 +35,39 @@ jobs:
               f.write(text)
           '
 
-      - name: Bump cache version in Scorpion manifests so PS4 refreshes cache
+      - name: Sync new non-cat manifest entries & bump Scorpion cache version
         run: |
           python3 -c '
-          import glob, re, datetime
+          import glob, os, re, subprocess, datetime
           today = datetime.date.today().isoformat()
+          blocked = ("webkitty.svg", "favicon.ico", "catppuccino.css", "cat-", "peeking-cat.svg")
           for path in glob.glob("includes/caches/manifest/*.manifest"):
               with open(path, "r", encoding="utf-8") as f:
-                  text = f.read()
-              text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1))+1}", text)
-              text = re.sub(r"# Generated on \d{4}-\d{2}-\d{2}", f"# Generated on {today}", text)
+                  my_text = f.read()
+              my_lines = set(line.strip() for line in my_text.splitlines() if line.strip().startswith("../../../"))
+              try:
+                  up_text = subprocess.check_output(["git", "show", f"upstream/main:{path}"], text=True)
+                  new_entries = []
+                  for line in up_text.splitlines():
+                      s = line.strip()
+                      if s.startswith("../../../") and s not in my_lines and not any(b in s for b in blocked):
+                          real_file = s.replace("../../../", "")
+                          if real_file == "" or os.path.exists(real_file):
+                              new_entries.append(s)
+                  if new_entries:
+                      my_text = my_text.replace("\nNETWORK:", "\n" + "\n".join(new_entries) + "\n\nNETWORK:")
+              except Exception:
+                  pass
+              my_text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1))+1}", my_text)
+              my_text = re.sub(r"# Generated on \d{4}-\d{2}-\d{2}", f"# Generated on {today}", my_text)
               with open(path, "w", encoding="utf-8") as f:
-                  f.write(text)
+                  f.write(my_text)
           '
 
       - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/ includes/js/ includes/payloads/ includes/caches/manifest/
+          git add src/ includes/js/ includes/payloads/ includes/caches/
           git diff --staged --quiet || git commit -m "Sync exploits, GoldHEN & bump Scorpion cache version"
           git push
