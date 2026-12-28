@@ -1,4 +1,4 @@
-name: Safe-Sync All Exploits & GoldHEN from WebKitty
+name: Safe-Sync All Exploits & GoldHEN
 
 on:
   workflow_dispatch:
