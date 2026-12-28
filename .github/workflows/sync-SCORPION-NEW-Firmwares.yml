@@ -20,7 +20,7 @@ jobs:
 
       - name: Pull core exploits, safe JS, and all payloads
         run: |
-          git checkout upstream/main -- src/ includes/js/ includes/payloads/ includes/caches/*.html
+          git checkout upstream/main -- src/ includes/js/ includes/payloads/ 'includes/caches/*.html'
           git checkout HEAD -- includes/js/payloadsList.js includes/js/language.js includes/js/languages/
           git checkout HEAD -- includes/payloads/Bins/ps4debug-ng_v1.3.4.bin includes/payloads/HEN/goldhen_v2.4b18.9.bin 2>/dev/null || true
 
@@ -35,15 +35,24 @@ jobs:
               f.write(text)
           '
 
-      - name: Sync new non-cat manifest entries & bump Scorpion cache version
+      - name: Sync new non-cat manifest entries, clean deleted files & bump cache
         run: |
           python3 -c '
           import glob, os, re, subprocess, datetime
           today = datetime.date.today().isoformat()
-          blocked = ("webkitty.svg", "favicon.ico", "catppuccino.css", "cat-", "peeking-cat.svg")
+          blocked = (".svg", "webkitty.svg", "favicon.ico", "catppuccino.css", "cat-", "peeking-cat.svg")
           for path in glob.glob("includes/caches/manifest/*.manifest"):
               with open(path, "r", encoding="utf-8") as f:
                   my_text = f.read()
+              cleaned_lines = []
+              for line in my_text.splitlines():
+                  s = line.strip()
+                  if s.startswith("../../../"):
+                      real_file = s.replace("../../../", "")
+                      if real_file != "" and not os.path.exists(real_file):
+                          continue
+                  cleaned_lines.append(line)
+              my_text = "\n".join(cleaned_lines)
               my_lines = set(line.strip() for line in my_text.splitlines() if line.strip().startswith("../../../"))
               try:
                   up_text = subprocess.check_output(["git", "show", f"upstream/main:{path}"], text=True)
@@ -61,7 +70,7 @@ jobs:
               my_text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1))+1}", my_text)
               my_text = re.sub(r"# Generated on \d{4}-\d{2}-\d{2}", f"# Generated on {today}", my_text)
               with open(path, "w", encoding="utf-8") as f:
-                  f.write(my_text)
+                  f.write(my_text + "\n")
           '
 
       - name: Commit and push updates
