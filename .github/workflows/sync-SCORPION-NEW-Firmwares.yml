@@ -37,18 +37,28 @@ jobs:
               f.write(text)
           '
 
-      - name: Sync new non-cat manifest entries, clean deleted files & bump cache
+      - name: Sync manifests, enforce Scorpion logo, clean deleted files & bump cache
         run: |
           python3 -c '
           import glob, os, re, subprocess, datetime
           today = datetime.date.today().isoformat()
           blocked = (".svg", "webkitty.svg", "favicon.ico", "catppuccino.css", "cat-", "peeking-cat.svg")
+          scorp_logo = "../../../includes/assets/icons/logo_scorp.png"
+          up_manifests = subprocess.check_output(["git", "ls-tree", "--name-only", "upstream/main:includes/caches/manifest/"], text=True).splitlines()
+          for m in up_manifests:
+              local_m = f"includes/caches/manifest/{m}"
+              if m.endswith(".manifest") and not os.path.exists(local_m):
+                  raw = subprocess.check_output(["git", "show", f"upstream/main:{local_m}"], text=True)
+                  with open(local_m, "w", encoding="utf-8") as f:
+                      f.write(raw)
           for path in glob.glob("includes/caches/manifest/*.manifest"):
               with open(path, "r", encoding="utf-8") as f:
                   my_text = f.read()
               cleaned_lines = []
               for line in my_text.splitlines():
                   s = line.strip()
+                  if any(b in s.lower() for b in blocked):
+                      continue
                   if s.startswith("../../../"):
                       real_file = s.replace("../../../", "")
                       if real_file != "" and not os.path.exists(real_file):
@@ -61,7 +71,7 @@ jobs:
                   new_entries = []
                   for line in up_text.splitlines():
                       s = line.strip()
-                      if s.startswith("../../../") and s not in my_lines and not any(b in s for b in blocked):
+                      if s.startswith("../../../") and s not in my_lines and not any(b in s.lower() for b in blocked):
                           real_file = s.replace("../../../", "")
                           if real_file == "" or os.path.exists(real_file):
                               new_entries.append(s)
@@ -69,6 +79,8 @@ jobs:
                       my_text = my_text.replace("\nNETWORK:", "\n" + "\n".join(new_entries) + "\n\nNETWORK:")
               except Exception:
                   pass
+              if scorp_logo not in my_text:
+                  my_text = my_text.replace("\nNETWORK:", f"\n{scorp_logo}\n\nNETWORK:")
               my_text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1))+1}", my_text)
               my_text = re.sub(r"# Generated on \d{4}-\d{2}-\d{2}", f"# Generated on {today}", my_text)
               with open(path, "w", encoding="utf-8") as f:
