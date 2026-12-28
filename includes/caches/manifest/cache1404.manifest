@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v7
+# v8
 # Generated on 2026-12-28
 
 CACHE:
@@ -77,6 +77,8 @@ CACHE:
 ../../../src/slopkit-blackpool/js/mem.js
 ../../../src/slopkit-blackpool/js/ps4_offsets.js
 ../../../src/slopkit-blackpool/js/rpc_worker.js
+
+../../../includes/assets/icons/logo_scorp.png
 
 NETWORK:
 *
