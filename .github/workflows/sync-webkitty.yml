@@ -1,0 +1,58 @@
+name: Safe-Sync All Exploits & GoldHEN from WebKitty
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PS4-NEX
+        uses: actions/checkout@v4
+
+      - name: Fetch ArabPixel WebKitty
+        run: |
+          git remote add upstream https://github.com/ArabPixel/WebKitty.git
+          git fetch upstream main
+
+      - name: Pull core exploits, safe JS, and all payloads
+        run: |
+          git checkout upstream/main -- src/ includes/js/ includes/payloads/
+          git checkout HEAD -- includes/js/payloadsList.js includes/js/language.js includes/js/languages/
+          git checkout HEAD -- includes/payloads/Bins/ps4debug-ng_v1.3.4.bin includes/payloads/HEN/goldhen_v2.4b18.9.bin 2>/dev/null || true
+
+      - name: Keep GHv2.4b18.9 active inside HENs.js
+        run: |
+          python3 -c '
+          with open("includes/js/HENs.js", "r", encoding="utf-8") as f:
+              text = f.read()
+          if "GHv2.4b18.9" not in text:
+              text = text.replace("};", "  '\''GHv2.4b18.9'\'': '\''goldhen_v2.4b18.9.bin'\'',\n};", 1)
+          with open("includes/js/HENs.js", "w", encoding="utf-8") as f:
+              f.write(text)
+          '
+
+      - name: Bump cache version in Scorpion manifests so PS4 refreshes cache
+        run: |
+          python3 -c '
+          import glob, re, datetime
+          today = datetime.date.today().isoformat()
+          for path in glob.glob("includes/caches/manifest/*.manifest"):
+              with open(path, "r", encoding="utf-8") as f:
+                  text = f.read()
+              text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1))+1}", text)
+              text = re.sub(r"# Generated on \d{4}-\d{2}-\d{2}", f"# Generated on {today}", text)
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(text)
+          '
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/ includes/js/ includes/payloads/ includes/caches/manifest/
+          git diff --staged --quiet || git commit -m "Sync exploits, GoldHEN & bump Scorpion cache version"
+          git push
