@@ -81,13 +81,12 @@
       box-shadow: 0 0 30px rgba(0,255,65,0.85);
     }
 
-        #ps-logo {
-      width: 76px !important;
-      height: 76px !important;
-      filter: drop-shadow(0 0 14px rgba(0, 255, 65, 0.85));
-      transition: filter 0.25s ease;
-    }
-
+       #ps-logo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  border-radius: 50%;
+}
 
     #ps-logo-container:hover #ps-logo {
       filter: drop-shadow(0 0 22px rgba(0, 247, 255, 0.95));
@@ -300,15 +299,11 @@
 
             <!-- PS Button -->
             <button id="pslogo" aria-label="Start Jailbreak">
-  <div id="ps-logo-container" class="flex items-center justify-center cursor-pointer">
-    <svg id="ps-logo" viewBox="0 0 64 64" width="76" height="76" fill="none" stroke="#00ff41" stroke-width="2.5">
-      <path d="M32 10 C38 6, 48 8, 49 16 C50 22, 43 24, 38 22 M32 10 L35 5 L39 10" stroke="#00f7ff"/>
-      <ellipse cx="32" cy="34" rx="8" ry="13" fill="rgba(0,255,65,0.2)"/>
-      <path d="M25 26 L14 18 L18 12 M24 32 L12 31 M25 38 L13 43 M27 43 L18 51"/>
-      <path d="M39 26 L50 18 L46 12 M40 32 L52 31 M39 38 L51 43 M37 43 L46 51"/>
-    </svg>
+  <div id="ps-logo-container" class="flex items-center justify-center cursor-pointer overflow-hidden">
+    <img id="ps-logo" src="includes/assets/icons/btn_scorp.png" alt="Scorpion Start" class="w-full h-full object-cover rounded-full">
   </div>
 </button>
+
 
             <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
             <button onclick="clearInterval(autoJbInterval);"
