@@ -3,7 +3,7 @@
 **PS4-NEX4ALL** is an all-in-one PS4 exploit host and payload launcher maintained by **Scorpion** (`scorpion511`), built around **nexHEN** to provide a fast, stable, and unified homebrew experience across supported PlayStation 4 firmwares.
 
 🔗 **Live Host:** [https://scorpion511.github.io/scorp](https://scorpion511.github.io/scorp)  
-📦 **Repository:** [https://github.com](https://github.com)
+📦 **Repository:**(https://scorpion511.github.io/scorp))
 
 ---
 ## ✨ Features
