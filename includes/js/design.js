@@ -52,7 +52,7 @@ function loadLayout() {
 }
 
 function loadTheme() {
-    var savedColor = storage.getString('color', 'default');
+    var savedColor = storage.getString('color', 'crimson');
 
     // Find the radio button matching the saved theme
     var radioElement = document.querySelector('input[name="colorTheme"][value="' + savedColor + '"]');
@@ -60,7 +60,7 @@ function loadTheme() {
     // Fallback if the saved theme doesn't exist or is invalid
     if (!radioElement) {
         savedColor = 'default';
-        radioElement = document.querySelector('input[name="colorTheme"][value="crimson"]');
+        radioElement = document.querySelector('input[name="colorTheme"][value="default"]');
         storage.set('color', 'default');
         setTheme(savedColor);
     }
