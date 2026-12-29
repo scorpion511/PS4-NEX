@@ -18,11 +18,13 @@ jobs:
           git remote add upstream https://github.com/ArabPixel/WebKitty.git
           git fetch upstream main
 
-      - name: Pull core exploits, safe JS, and all payloads
+      - name: Pull core exploits, safe JS, new themes, and payloads
         run: |
-          git checkout upstream/main -- src/ includes/js/ includes/payloads/ 'includes/caches/*.html'
+          git checkout upstream/main -- src/ includes/js/ includes/payloads/ includes/css/colors/ 'includes/caches/*.html'
           git checkout HEAD -- includes/js/payloadsList.js includes/js/language.js includes/js/languages/
+          git checkout HEAD -- includes/css/colors/default.css includes/css/colors/vibrant.css 2>/dev/null || true
           git checkout HEAD -- includes/payloads/Bins/ps4debug-ng_v1.3.4.bin includes/payloads/HEN/goldhen_v2.4b18.9.bin 2>/dev/null || true
+          rm -f includes/css/colors/*catppuccino*
           sed -i 's/var projectName = "WebKitty";/var projectName = "Scorpion";/' includes/js/initial.js
 
 
@@ -91,6 +93,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/ includes/js/ includes/payloads/ includes/caches/
+          git add src/ includes/js/ includes/payloads/ includes/css/colors/ includes/caches/
           git diff --staged --quiet || git commit -m "Sync exploits, GoldHEN & bump Scorpion cache version"
           git push
