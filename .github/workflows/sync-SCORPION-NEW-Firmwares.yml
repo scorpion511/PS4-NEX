@@ -45,28 +45,16 @@ jobs:
               with open("includes/js/HENs.js", "w", encoding="utf-8") as f:
                   f.write(hens)
 
-          # 2. Set Crimson as default color theme without touching layout "default"
-          for path in glob.glob("includes/js/*.js"):
-              with open(path, "r", encoding="utf-8") as f:
-                  text = f.read()
-              if any(k in text for k in ("colorTheme", "color-stylesheet", "setTheme")):
-                  new_text = re.sub(
-                      r'(colorTheme[^\n;]*?)(["\'])default\2',
-                      r'\1\2crimson\2',
-                      text
-                  )
-                  new_text = re.sub(
-                      r'(setTheme\s*\(\s*)(["\'])default\2',
-                      r'\1\2crimson\2',
-                      new_text
-                  )
-                  if new_text != text:
-                      with open(path, "w", encoding="utf-8") as f:
-                          f.write(new_text)
-                      print(f"Updated default color theme to crimson in: {path}")
+          # 2. Set Crimson as default color theme in design.js
+          with open("includes/js/design.js", "r", encoding="utf-8") as f:
+              design = f.read()
+          design = design.replace("storage.getString('color', 'default')", "storage.getString('color', 'crimson')")
+          with open("includes/js/design.js", "w", encoding="utf-8") as f:
+              f.write(design)
           EOF
 
       - name: Sync manifests, enforce Scorpion icons & bump cache version
+
         run: |
           python3 - << 'EOF'
           import glob, os, re, subprocess, datetime
