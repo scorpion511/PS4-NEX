@@ -16,8 +16,9 @@ jobs:
       - name: Fetch ArabPixel WebKitty
         run: |
           git remote remove upstream 2>/dev/null || true
-          git remote add upstream https://github.com
+          git remote add upstream https://github.com/ArabPixel/WebKitty.git
           git fetch upstream main
+
 
       - name: Pull core exploits, safe JS, new themes, and payloads
         run: |
@@ -137,7 +138,7 @@ jobs:
       - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/ includes/js/ includes/payloads/ includes/css/colors/ includes/caches/
           git diff --staged --quiet || git commit -m "Sync exploits, GoldHEN & bump Scorpion cache version"
           git push
