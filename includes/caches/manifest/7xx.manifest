@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v9
-# Generated on 2026-12-28
+# v10
+# Generated on 2026-12-29
 
 CACHE:
 ../../../
@@ -121,6 +121,12 @@ CACHE:
 ../../../includes/js/languages/pl.js
 ../../../includes/js/languages/sk.js
 ../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
+
+../../../includes/css/colors/noir.css
+../../../includes/css/colors/crimson.css
+../../../includes/css/colors/matrix.css
+../../../includes/css/colors/white.css
+../../../includes/js/languages/it.js
 
 NETWORK:
 *
