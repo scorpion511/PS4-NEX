@@ -15,83 +15,129 @@ jobs:
 
       - name: Fetch ArabPixel WebKitty
         run: |
-          git remote add upstream https://github.com/ArabPixel/WebKitty.git
+          git remote remove upstream 2>/dev/null || true
+          git remote add upstream https://github.com
           git fetch upstream main
 
       - name: Pull core exploits, safe JS, new themes, and payloads
         run: |
           git checkout upstream/main -- src/ includes/js/ includes/payloads/ includes/css/colors/ 'includes/caches/*.html'
+          # Protect custom payloads, languages, and existing color files
           git checkout HEAD -- includes/js/payloadsList.js includes/js/language.js includes/js/languages/
           git checkout HEAD -- includes/css/colors/default.css includes/css/colors/vibrant.css 2>/dev/null || true
           git checkout HEAD -- includes/payloads/Bins/ps4debug-ng_v1.3.4.bin includes/payloads/HEN/goldhen_v2.4b18.9.bin 2>/dev/null || true
+          # Block Catppuccino if added upstream
           rm -f includes/css/colors/*catppuccino*
+          # Rebrand project name to Scorpion
           sed -i 's/var projectName = "WebKitty";/var projectName = "Scorpion";/' includes/js/initial.js
 
-      - name: Keep GHv2.4b18.9 active inside HENs.js
+      - name: Keep GHv2.4b18.9 active & set Crimson as default color theme
         run: |
-          python3 -c '
-          with open("includes/js/HENs.js", "r", encoding="utf-8") as f:
-              text = f.read()
-          if "GHv2.4b18.9" not in text:
-              text = text.replace("};", "  '\''GHv2.4b18.9'\'': '\''goldhen_v2.4b18.9.bin'\'',\n};", 1)
-          with open("includes/js/HENs.js", "w", encoding="utf-8") as f:
-              f.write(text)
-          '
+          python3 - << 'EOF'
+          import glob, re
 
-      - name: Sync manifests, enforce Scorpion logo, clean deleted files & bump cache
+          # 1. Keep GHv2.4b18.9 in HENs.js
+          with open("includes/js/HENs.js", "r", encoding="utf-8") as f:
+              hens = f.read()
+          if "GHv2.4b18.9" not in hens:
+              hens = hens.replace("};", "  'GHv2.4b18.9': 'goldhen_v2.4b18.9.bin',\n};", 1)
+              with open("includes/js/HENs.js", "w", encoding="utf-8") as f:
+                  f.write(hens)
+
+          # 2. Set Crimson as default color theme without touching layout "default"
+          for path in glob.glob("includes/js/*.js"):
+              with open(path, "r", encoding="utf-8") as f:
+                  text = f.read()
+              if any(k in text for k in ("colorTheme", "color-stylesheet", "setTheme")):
+                  new_text = re.sub(
+                      r'(colorTheme[^\n;]*?)(["\'])default\2',
+                      r'\1\2crimson\2',
+                      text
+                  )
+                  new_text = re.sub(
+                      r'(setTheme\s*\(\s*)(["\'])default\2',
+                      r'\1\2crimson\2',
+                      new_text
+                  )
+                  if new_text != text:
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(new_text)
+                      print(f"Updated default color theme to crimson in: {path}")
+          EOF
+
+      - name: Sync manifests, enforce Scorpion icons & bump cache version
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import glob, os, re, subprocess, datetime
+
           today = datetime.date.today().isoformat()
           blocked = (".svg", "webkitty.svg", "favicon.ico", "catppuccino.css", "cat-", "peeking-cat.svg")
-          up_manifests = subprocess.check_output(["git", "ls-tree", "--name-only", "upstream/main:includes/caches/manifest/"], text=True).splitlines()
+          required_assets = (
+              "../../../includes/assets/icons/logo_scorp.png",
+              "../../../includes/assets/icons/btn_scorp.png",
+          )
+
+          # Copy any new firmware manifests from upstream
+          up_manifests = subprocess.check_output(
+              ["git", "ls-tree", "--name-only", "upstream/main:includes/caches/manifest/"],
+              text=True
+          ).splitlines()
+
           for m in up_manifests:
               local_m = f"includes/caches/manifest/{m}"
               if m.endswith(".manifest") and not os.path.exists(local_m):
                   raw = subprocess.check_output(["git", "show", f"upstream/main:{local_m}"], text=True)
                   with open(local_m, "w", encoding="utf-8") as f:
                       f.write(raw)
+
+          # Clean, sync, enforce Scorpion icons, and bump version in every manifest
           for path in glob.glob("includes/caches/manifest/*.manifest"):
               with open(path, "r", encoding="utf-8") as f:
                   my_text = f.read()
+
               cleaned_lines = []
               for line in my_text.splitlines():
                   s = line.strip()
                   if any(b in s.lower() for b in blocked):
                       continue
                   if s.startswith("../../../"):
-                      real_file = s.replace("../../../", "")
-                      if real_file != "" and not os.path.exists(real_file):
+                      real_file = s.replace("../../../", "", 1)
+                      if real_file and not os.path.exists(real_file):
                           continue
                   cleaned_lines.append(line)
+
               my_text = "\n".join(cleaned_lines)
-              my_lines = set(line.strip() for line in my_text.splitlines() if line.strip().startswith("../../../"))
+              my_lines = {line.strip() for line in cleaned_lines if line.strip().startswith("../../../")}
+
               try:
                   up_text = subprocess.check_output(["git", "show", f"upstream/main:{path}"], text=True)
                   new_entries = []
                   for line in up_text.splitlines():
                       s = line.strip()
                       if s.startswith("../../../") and s not in my_lines and not any(b in s.lower() for b in blocked):
-                          real_file = s.replace("../../../", "")
-                          if real_file == "" or os.path.exists(real_file):
+                          real_file = s.replace("../../../", "", 1)
+                          if not real_file or os.path.exists(real_file):
                               new_entries.append(s)
                   if new_entries:
                       my_text = my_text.replace("\nNETWORK:", "\n" + "\n".join(new_entries) + "\n\nNETWORK:")
               except Exception:
                   pass
-              for asset in ("../../../includes/assets/icons/logo_scorp.png", "../../../includes/assets/icons/btn_scorp.png"):
+
+              for asset in required_assets:
                   if asset not in my_text:
                       my_text = my_text.replace("\nNETWORK:", f"\n{asset}\n\nNETWORK:")
-              my_text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1))+1}", my_text)
+
+              my_text = re.sub(r"# v(\d+)", lambda m: f"# v{int(m.group(1)) + 1}", my_text)
               my_text = re.sub(r"# Generated on \d{4}-\d{2}-\d{2}", f"# Generated on {today}", my_text)
+
               with open(path, "w", encoding="utf-8") as f:
-                  f.write(my_text + "\n")
-          '
+                  f.write(my_text.strip() + "\n")
+          EOF
 
       - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add src/ includes/js/ includes/payloads/ includes/css/colors/ includes/caches/
           git diff --staged --quiet || git commit -m "Sync exploits, GoldHEN & bump Scorpion cache version"
           git push
