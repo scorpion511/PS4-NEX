@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v9
+# v10
 # Generated on 2026-12-29
 
 CACHE:
@@ -79,6 +79,8 @@ CACHE:
 ../../../src/slopkit-blackpool/js/rpc_worker.js
 
 ../../../includes/assets/icons/logo_scorp.png
+
+../../../includes/assets/icons/btn_scorp.png
 
 NETWORK:
 *
