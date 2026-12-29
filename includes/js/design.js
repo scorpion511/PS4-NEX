@@ -60,7 +60,7 @@ function loadTheme() {
     // Fallback if the saved theme doesn't exist or is invalid
     if (!radioElement) {
         savedColor = 'default';
-        radioElement = document.querySelector('input[name="colorTheme"][value="default"]');
+        radioElement = document.querySelector('input[name="colorTheme"][value="crimson"]');
         storage.set('color', 'default');
         setTheme(savedColor);
     }
