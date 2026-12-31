@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v10.4
-# Generated on 2026-12-29
+# v11.4
+# Generated on 2026-12-31
 
 CACHE:
 ../../../
@@ -48,7 +48,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
-../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/ps4debug-ng_v1.3.5.bin
 ../../../includes/payloads/Bins/elfldr.bin
 ../../../includes/payloads/Bins/elfldr.elf
@@ -111,6 +110,8 @@ CACHE:
 ../../../includes/css/colors/white.css
 
 ../../../includes/assets/icons/btn_scorp.png
+
+../../../includes/js/languages/fr.js
 
 NETWORK:
 *

@@ -1,6 +1,6 @@
 CACHE MANIFEST
-# v13
-# Generated on 2026-12-29
+# v14
+# Generated on 2026-12-31
 
 CACHE:
 ../../../
@@ -64,6 +64,8 @@ CACHE:
 ../../../includes/js/languages/it.js
 
 ../../../includes/assets/icons/btn_scorp.png
+
+../../../includes/js/languages/fr.js
 
 NETWORK:
 *
