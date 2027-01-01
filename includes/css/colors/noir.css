@@ -1,6 +1,19 @@
 /* PlayStation mark */
+/* PlayStation mark (Noir Monochrome Scorpion Image Filter) */
+#ps-logo-container {
+    background-color: #141414 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.45) !important;
+}
+
+#ps-logo-container:hover {
+    border-color: #d4d4d4 !important;
+    box-shadow: 0 0 32px rgba(255, 255, 255, 0.75) !important;
+}
+
 #ps-logo {
-    fill: #ffffff !important;
+    -webkit-filter: grayscale(100%) contrast(1.15) drop-shadow(0 0 6px rgba(255, 255, 255, 0.4)) !important;
+    filter: grayscale(100%) contrast(1.15) drop-shadow(0 0 6px rgba(255, 255, 255, 0.4)) !important;
 }
 
 /* Initial screen */
