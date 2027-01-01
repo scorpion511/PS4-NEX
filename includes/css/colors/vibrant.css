@@ -7,8 +7,21 @@ body{
     background-color: #231540 !important;
 }
 
+/* Vibrant Scorpion Start Button */
+#ps-logo-container {
+    background-color: #231540 !important;
+    border: 2px solid #f72585 !important;
+    box-shadow: 0 0 24px rgba(247, 37, 133, 0.75) !important;
+}
+
+#ps-logo-container:hover {
+    border-color: #c084fc !important;
+    box-shadow: 0 0 32px rgba(192, 132, 252, 0.9) !important;
+}
+
 #ps-logo {
-    fill: #f72585 !important;
+    -webkit-filter: sepia(100%) saturate(600%) hue-rotate(285deg) brightness(0.95) drop-shadow(0 0 6px rgba(247, 37, 133, 0.5)) !important;
+    filter: sepia(100%) saturate(600%) hue-rotate(285deg) brightness(0.95) drop-shadow(0 0 6px rgba(247, 37, 133, 0.5)) !important;
 }
 
 input[type="radio"]:checked {
