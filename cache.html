@@ -33,20 +33,23 @@
 <body class="bg-gray-900 text-white">
     <main class="mainContainer">
         <section class="cache-screen">
-           <img src="./includes/assets/icons/logo_scorp.png" alt="Scorpion Logo"
-     style="width: 95px; height: 95px; margin: 0 auto 14px auto; border-radius: 50%; border: 3px solid #00f7ff; box-shadow: 0 0 15px #00f7ff, 0 0 28px rgba(0, 247, 255, 0.75); object-fit: cover; background-color: #020a10;">
+            <img src="./includes/assets/icons/logo_scorp.png" alt="Scorpion Logo"
+                 style="width: 95px; height: 95px; margin: 0 auto 14px auto; border-radius: 50%; border: 3px solid #00f7ff; box-shadow: 0 0 15px #00f7ff, 0 0 28px rgba(0, 247, 255, 0.75); object-fit: cover; background-color: #020a10;">
 
             <div class="cache-title">Caching SCORPION HACK ALL IN 1</div>
-            <div style="color: #a3e6b5; font-size: 0.9rem; margin-bottom: 14px;">Designed by <strong style="color: #00ff41;">Ahmed Essam</strong></div>
+            <div style="color: #a3e6b5; font-size: 0.9rem; margin-bottom: 14px;">Offline Auto-Cache • All-In-One Edition</div>
             <div class="progress-bar-wrap">
                 <div class="progress-bar-fill" id="progressFill"></div>
             </div>
             <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
         </section>
-        <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System — Didi &amp; Miro Edition</div>
-        <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
-    </main>
 
+        <div class="absolute text-center w-full" style="bottom: 2.8rem; color: #a3e6b5; font-size: 0.9rem; letter-spacing: 0.5px; line-height: 1.4;">
+            Firmware-Based Caching System — <strong style="color: #00f7ff;">Scorpion VIP Edition</strong><br>
+            <span style="font-size: 0.8rem; color: #88b898;">Developed &amp; Maintained by <strong style="color: #00ff41;">Ahmed Essam</strong></span>
+        </div>
+        <div id="fwElement" style="bottom: 1rem; color: #00f7ff; font-weight: bold;" class="absolute text-center w-full"></div>
+    </main>
 
     <iframe id="cacheFrame" src="about:blank"></iframe>
 
@@ -62,7 +65,8 @@
         var frame = document.getElementById('cacheFrame');
 
         // display firmware
-        document.getElementById('fwElement').textContent = 'Firmware ' + fwVersion
+        document.getElementById('fwElement').textContent = 'Firmware ' + fwVersion;
+
         // Listen for postMessages from the iframe (iframe_cache.js)
         window.addEventListener('message', function (event) {
             var data = event.data;
