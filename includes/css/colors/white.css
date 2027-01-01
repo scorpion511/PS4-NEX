@@ -1,7 +1,21 @@
 /* PlayStation mark */
-#ps-logo {
-    fill: #111111 !important;
+/* PlayStation mark (White Theme Scorpion Image Styling) */
+#ps-logo-container {
+    background-color: #111111 !important;
+    border: 2px solid #111111 !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
 }
+
+#ps-logo-container:hover {
+    border-color: #444444 !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5) !important;
+}
+
+#ps-logo {
+    -webkit-filter: contrast(1.1) !important;
+    filter: contrast(1.1) !important;
+}
+
 
 /* Initial screen */
 #initial-screen.compact {
