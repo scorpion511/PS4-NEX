@@ -1,8 +1,10 @@
 /* PlayStation mark */
+/* PlayStation mark (Crimson Scorpion Image Filter) */
 #ps-logo {
-    fill: #e32636 !important;
-    filter: drop-shadow(0 0 5px rgba(227, 38, 54, 0.22));
+    -webkit-filter: sepia(100%) saturate(600%) hue-rotate(315deg) brightness(0.95) drop-shadow(0 0 6px rgba(227, 38, 54, 0.45)) !important;
+    filter: sepia(100%) saturate(600%) hue-rotate(315deg) brightness(0.95) drop-shadow(0 0 6px rgba(227, 38, 54, 0.45)) !important;
 }
+
 
 /* Initial screen */
 #initial-screen.compact {
@@ -394,12 +396,16 @@ label:has(input:checked):hover {
 }
 
 /* PS start button: strengthen only the translucent red circle. */
+/* PS start button: Crimson glowing border */
 #ps-logo-container {
-    background-color: rgba(227, 38, 54, 0.18) !important;
+    background-color: #101010 !important;
+    border: 2px solid #e32636 !important;
+    box-shadow: 0 0 24px rgba(227, 38, 54, 0.75) !important;
 }
 
 #ps-logo-container:hover {
-    background-color: rgba(227, 38, 54, 0.26) !important;
+    border-color: #ff4657 !important;
+    box-shadow: 0 0 32px rgba(255, 70, 87, 0.9) !important;
 }
 
 /* Native radio selection: match default.css behavior. */
