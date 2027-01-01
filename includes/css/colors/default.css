@@ -1,28 +1,27 @@
 /* === SCORPION MASTER JAILBREAK REACTOR BUTTON === */
+/* === SCORPION MASTER JAILBREAK REACTOR BUTTON (CRIMSON ONLY) === */
 #ps-logo-container {
-    background: radial-gradient(circle at 35% 25%, #0b4657 0%, #03121a 68%, #01070b 100%) !important;
-    border: 3px solid #00f7ff !important;
-    outline: 2px solid #ff1e42;
-    outline-offset: 5px;
-    box-shadow:
-        0 0 22px rgba(0, 247, 255, 0.85),
-        0 0 42px rgba(255, 30, 66, 0.45),
-        inset 0 0 18px rgba(0, 247, 255, 0.45) !important;
-    -webkit-transition: -webkit-transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    background: #2b090e !important; /* Solid dark crimson circle like WebKitty */
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-transition: -webkit-transform 0.25s ease, background-color 0.25s ease;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+#ps-logo-container svg,
+#ps-logo-container path {
+    fill: #d91e36 !important; /* Bright crimson PlayStation logo */
+    color: #d91e36 !important;
 }
 
 #pslogo:hover #ps-logo-container,
 #pslogo:focus #ps-logo-container {
     -webkit-transform: scale(1.06);
     transform: scale(1.06);
-    border-color: #ff1e42 !important;
-    outline-color: #00f7ff;
-    box-shadow:
-        0 0 28px rgba(255, 30, 66, 0.95),
-        0 0 52px rgba(0, 247, 255, 0.8),
-        inset 0 0 22px rgba(255, 30, 66, 0.6) !important;
+    background: #3d0c14 !important; /* Slightly brighter crimson on hover */
 }
+
 
 #initial-screen.compact{
     background-color: #1f2937 !important;
