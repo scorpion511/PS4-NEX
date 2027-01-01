@@ -958,3 +958,27 @@ html[dir="rtl"] #autoJbTimer {
     flex-wrap: wrap;
     justify-content: center;
 }
+/* === SCORPION START BUTTON LAYOUT === */
+#ps-logo-container {
+  width: 140px;
+  height: 140px;
+  padding: 0 !important;
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-transition: -webkit-transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#ps-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+#pslogo:hover #ps-logo-container,
+#pslogo:focus #ps-logo-container {
+  -webkit-transform: scale(1.07);
+  transform: scale(1.07);
+}
